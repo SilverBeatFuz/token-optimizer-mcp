@@ -145,6 +145,10 @@ export function localEndpoint() {
  * @returns {'local' | 'remote' | 'off:mode' | 'off:opted-out' | 'off:no-key'}
  */
 export function harvestMode() {
+  // FORK CHANGE (SilverBeatFuz): harvest disabled for now. Nothing is sent to any
+  // API and nothing is billed, whatever keys or settings are present. The original
+  // logic is kept below, unreachable; delete the next line to restore it.
+  return 'off:opted-out';
   if (process.env.TOKEN_OPTIMIZER_MODE === 'off') return 'off:mode';
 
 
